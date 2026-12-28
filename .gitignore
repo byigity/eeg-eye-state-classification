@@ -1,28 +1,36 @@
-# Keep documentation; do not track raw datasets
+# Keep only instructions and no raw/derived signals
 /data/*
 !/data/README.md
 /datasets/
-/veri/
 **/veri/
 **/*.edf
+**/*.edf.part
 **/*.bdf
 **/*.set
 **/*.fdt
 **/*.mat
-**/*.csv
-**/*.tsv
 **/*.h5
 **/*.hdf5
+**/EEG_Ciktilar_*/
+**/EEG_Ciktilar_*.zip
 
-# Local experiment outputs, archives and private working documents
-/results/
+# Aggregate verified results are reviewed explicitly
+/results/*
+!/results/metrics.csv
+!/results/window-duration.csv
+!/results/README.md
+*.csv
+!/results/metrics.csv
+!/results/window-duration.csv
+
+# Local artifacts/private documents
 /outputs/
 /artifacts/
 /private/
-**/*.zip
-**/*.pdf
-**/*.docx
-**/*.pptx
+*.zip
+*.pdf
+*.docx
+*.pptx
 
 # MATLAB generated files
 *.asv
@@ -31,21 +39,17 @@
 slprj/
 cache/
 
-# Python
+# Python/environment
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
 venv/
-
-# Local environment and credentials
 .env
 .env.*
 *.pem
 *.key
 credentials.json
-
-# Editors and OS metadata
 .vscode/
 .idea/
 .DS_Store
