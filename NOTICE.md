@@ -1,6 +1,6 @@
 # Attribution, rights and intended use
 
-This project is intended for education and research. No clinical, diagnostic or safety-critical use has been validated. No medical advice is offered. The repository is maintained privately. This statement describes scope and does not grant a software license.
+This project is intended for education and research. No clinical, diagnostic or safety-critical use has been validated. No medical advice is offered. The repository is maintained as an educational research portfolio. Public viewing and forking, if enabled, are subject to GitHub’s Terms of Service. This statement describes scope and does not grant a software license.
 
 ## Data and derived figures
 
