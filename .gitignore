@@ -54,3 +54,7 @@ credentials.json
 .idea/
 .DS_Store
 Thumbs.db
+*.fig
+*.mp4
+*.log
+/submission/

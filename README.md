@@ -2,9 +2,15 @@
 
 **Participant-independent EEG signal processing and machine learning in MATLAB**
 
+[Technical report](docs/REPORT.md) · [Reproduction instructions](docs/REPRODUCIBILITY.md) · [Data attribution and use](NOTICE.md)
+
 ## Abstract
 
-This educational project asks whether resting-state EEG can distinguish eyes-open from eyes-closed conditions in participants unseen during training. Occipital alpha suppression (alpha blocking) is the physiological motivation. Five feature representations are compared using a 5-nearest-neighbor classifier and subject-wise validation. Nine relative spectral features attained **76.43%** accuracy on leave-one-subject-out (LOSO) evaluation of the first 20 subjects, compared with **68.39%** on a disjoint 20-subject evaluation. Three channel-wise alpha ratios reached 76.25% in the initial cohort. The results emphasize the importance of participant-specific variability and leakage-aware evaluation rather than claiming a clinical classifier or state-of-the-art performance.
+This educational project asks whether resting-state EEG can distinguish eyes-open from eyes-closed conditions in participants unseen during training. Occipital alpha suppression (alpha blocking) is the physiological motivation. Five feature representations are compared using a 5-nearest-neighbor classifier and subject-wise validation. Nine relative spectral features attained **76.43%** accuracy on leave-one-subject-out (LOSO) evaluation of the first 20 subjects, compared with **68.39%** on a disjoint 20-subject evaluation. Three channel-wise alpha ratios reached 76.25% in the initial cohort. The six extra ratios corrected 35 errors and introduced 34 others. The net gain was one correct decision across 560 windows.
+
+![MATLAB spectrum of eyes-open and eyes-closed EEG, with the alpha band shaded](figures/mean-spectrum.png)
+
+*Mean power spectral density from the initial 20 participants. Blue shows open eyes and orange shows closed eyes. The two curves separate most near 10 Hz. Figures use the Turkish labels from the course project.*
 
 ## Experiment overview
 
@@ -60,7 +66,14 @@ cd('src/matlab')
 eeg_sunum
 ```
 
-This recreates data-derived tables and eight 300-DPI figures in a new timestamped output directory. It does not commit the underlying recordings, intermediate data or per-epoch predictions. See [the full reproducibility protocol](docs/REPRODUCIBILITY.md).
+This recreates data-derived tables and eight 300-DPI figures in a new timestamped output directory. The exporter saves figures in the background. In MATLAB, run `show_figures` and choose the output folder to open the saved PNG files without running the experiment again. It does not commit the underlying recordings, intermediate data or per-epoch predictions. See [the full reproducibility protocol](docs/REPRODUCIBILITY.md).
+
+For a full check, generate the Python references, enable both MATLAB toolboxes and run the following from the repository root. Replace the example path with the extracted output directory.
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/verify.py src/matlab/EEG_Ciktilar_YYYYMMDD_HHMMSS_mmm
+```
 
 ## Repository layout
 
@@ -86,4 +99,4 @@ This is a student educational research project, **for educational and research p
 - Hartoyo et al. (2020). Inferring a simple mechanism for alpha-blocking by fitting a neural population model to EEG spectra. *PLOS Computational Biology*. [DOI](https://doi.org/10.1371/journal.pcbi.1007662).
 - Mattiev et al. (2023). Assessment of model accuracy in eyes open and closed EEG data: Effect of data pre-processing and validation methods. *Bioengineering*, 10(1), 42. [DOI](https://doi.org/10.3390/bioengineering10010042).
 
-Read the [original dataset terms and citation information](https://physionet.org/content/eegmmidb/1.0.0/).
+The plots and analysis derive from EEGMMIDB v1.0.0 by Gerwin Schalk and colleagues, via PhysioNet under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Read [the original source](https://physionet.org/content/eegmmidb/1.0.0/) and [project notices](NOTICE.md).

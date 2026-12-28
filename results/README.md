@@ -4,4 +4,4 @@ The following tables reproduce the original MATLAB run on 2026-12-28 (R2026b Upd
 
 - `metrics.csv` contains the six main evaluation rows; class 1 is eyes closed.
 - `window-duration.csv` contains the exploratory LOSO window-duration comparison for nine spectral features.
-- The two plots in `figures/` are aggregate MATLAB exports from the staged rerun. Turkish axis labels are retained from the original educational project.
+- The two original plots in `figures/` are aggregate MATLAB exports from the staged rerun. The mean-spectrum plot comes from the initial MATLAB output archive. Turkish axis labels are retained from the original educational project.
