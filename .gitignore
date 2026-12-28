@@ -1,0 +1,52 @@
+# Keep documentation; do not track raw datasets
+/data/*
+!/data/README.md
+/datasets/
+/veri/
+**/veri/
+**/*.edf
+**/*.bdf
+**/*.set
+**/*.fdt
+**/*.mat
+**/*.csv
+**/*.tsv
+**/*.h5
+**/*.hdf5
+
+# Local experiment outputs, archives and private working documents
+/results/
+/outputs/
+/artifacts/
+/private/
+**/*.zip
+**/*.pdf
+**/*.docx
+**/*.pptx
+
+# MATLAB generated files
+*.asv
+*.m~
+*.mex*
+slprj/
+cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local environment and credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Editors and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
